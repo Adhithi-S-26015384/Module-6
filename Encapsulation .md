@@ -23,7 +23,32 @@ To implement **Encapsulation** in Python by defining a class `Rectangle` with **
 ---
 
 ## 💻 Program
-
+      class Rectangle:
+          def __init__(self, length, breadth):
+              # Private member variables
+              self.__length = length
+              self.__breadth = breadth
+      
+              # Accessing private variables from inside the class
+              print("Length of the rectangle:", self.__length)
+              print("Breadth of the rectangle:", self.__breadth)
+      
+      # Create an object (constructor is called automatically)
+      rect = Rectangle(10, 5)
+      
+      # Trying to access private variables from outside the class
+      try:
+          print(rect.__length)
+      except AttributeError as e:
+          print("\nError accessing from outside:", e)
+      
+      # Accessing using name mangling (not recommended)
+      print("Using name mangling:", rect._Rectangle__length)
 ## Output
-
+      Length of the rectangle: 10
+      Breadth of the rectangle: 5
+      
+      Error accessing from outside: 'Rectangle' object has no attribute '__length'
+      Using name mangling: 10
 ## Result
+The Python program to implement encapsulation using a Rectangle class with private variables __length and __breadth was written and executed successfully, and the output was verified.
